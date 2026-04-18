@@ -1,0 +1,17 @@
+[Unit]
+Description=DIY Machines Smart Chessboard
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/pi/SmartChess/RaspberryPiCode/StartChessGame.py
+WorkingDirectory=/home/pi/SmartChess/RaspberryPiCode
+StandardOutput=journal
+StandardError=journal
+Restart=on-failure
+RestartSec=5
+User=pi
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
